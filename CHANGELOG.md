@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.2
+
+- **Google Ads (optional)**: conversion and remarketing tags that replace Google for WooCommerce (Google Listings & Ads) once that plugin is deactivated. Off by default. Settings: conversion ID, purchase conversion label, remarketing, enhanced conversions (SHA-256 user data), and the `google-site-verification` meta. Advanced: item ID format (`g:id` of the feed, or `gla_{id}`).
+- Uses the existing `gtag` instance when Google Analytics for WooCommerce already loads it (`gtag("config")` on the same library, no second `gtag.js`). Does not print a second Consent Mode default when a CMP already did.
+- Events: `page_view` (cart pages include items and value), `view_item`, `add_to_cart`, and `purchase` (`value`, `currency`, `transaction_id`, items, tax, shipping, `new_customer`, feed country/language, postal code). Purchase is recorded once per order (`_oliprfe_ads_tracked`).
+- Stays silent while Google for WooCommerce is active, so conversions are not sent twice.
+- On product templates that omit `woocommerce_after_single_product` or `.single_add_to_cart_button` (for example a custom form with `[name=add-to-cart]`), `view_item` and `add_to_cart` still fire.
+- Enhanced conversions on the order-received page also use the order billing details when the request key matches the order (hashed only).
+
+
 ## 0.6.1
 
 - **Fix**: Namespaced PHP files now fully qualify global constants (a leading `\`), so those constants resolve in the global namespace.

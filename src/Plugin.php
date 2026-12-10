@@ -32,6 +32,7 @@ final class Plugin {
 		}
 
 		Integrations\PriceBasedOnCountry::init();
+		GoogleAds::init();
 		Endpoint::init();
 		Scheduler::init();
 
