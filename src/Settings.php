@@ -31,6 +31,13 @@ final class Settings {
 			'shop_manager_access' => true,
 			'regen_on_update'     => false,
 			'log_keep'            => 200,
+			'ads_enabled'               => false,
+			'ads_conversion_id'         => '',
+			'ads_conversion_label'      => '',
+			'ads_remarketing'           => true,
+			'ads_enhanced_conversions'  => true,
+			'ads_site_verification'     => '',
+			'ads_item_id_prefix'        => '',
 		);
 	}
 
@@ -77,6 +84,14 @@ final class Settings {
 		$out['shop_manager_access'] = isset( $in['shop_manager_access'] ) ? (bool) $in['shop_manager_access'] : (bool) $current['shop_manager_access'];
 		$out['regen_on_update']     = isset( $in['regen_on_update'] ) ? (bool) $in['regen_on_update'] : (bool) $current['regen_on_update'];
 		$out['log_keep']            = max( 10, min( 5000, isset( $in['log_keep'] ) ? (int) $in['log_keep'] : (int) $current['log_keep'] ) );
+		$out['ads_enabled']              = isset( $in['ads_enabled'] ) ? (bool) $in['ads_enabled'] : (bool) $current['ads_enabled'];
+		$out['ads_conversion_id']        = isset( $in['ads_conversion_id'] ) ? self::sanitize_conversion_id( $in['ads_conversion_id'] ) : (string) $current['ads_conversion_id'];
+		$out['ads_conversion_label']     = isset( $in['ads_conversion_label'] ) ? self::sanitize_conversion_label( $in['ads_conversion_label'] ) : (string) $current['ads_conversion_label'];
+		$out['ads_remarketing']          = isset( $in['ads_remarketing'] ) ? (bool) $in['ads_remarketing'] : (bool) $current['ads_remarketing'];
+		$out['ads_enhanced_conversions'] = isset( $in['ads_enhanced_conversions'] ) ? (bool) $in['ads_enhanced_conversions'] : (bool) $current['ads_enhanced_conversions'];
+		$out['ads_site_verification']    = isset( $in['ads_site_verification'] ) ? self::sanitize_site_verification( $in['ads_site_verification'] ) : (string) $current['ads_site_verification'];
+		$prefix                          = isset( $in['ads_item_id_prefix'] ) ? (string) $in['ads_item_id_prefix'] : (string) $current['ads_item_id_prefix'];
+		$out['ads_item_id_prefix']       = 'gla_' === $prefix ? 'gla_' : '';
 		if ( '' === $out['output_dir'] ) {
 			$out['output_dir'] = Storage::FOLDER;
 		}
@@ -138,4 +153,46 @@ final class Settings {
 		$context['source'] = 'oli-product-feed';
 		wc_get_logger()->log( 'error' === $level ? 'error' : 'info', $message, $context );
 	}
+	/**
+	 * Conversion ID (AW-123456789). Digits alone are prefixed with AW-.
+	 *
+	 * @param string $value Raw value.
+	 * @return string
+	 */
+	public static function sanitize_conversion_id( $value ) {
+		$id = strtoupper( trim( (string) $value ) );
+		$id = preg_replace( '/[^A-Z0-9\-]/', '', $id );
+		if ( preg_match( '/^\d+$/', $id ) ) {
+			$id = 'AW-' . $id;
+		}
+		return preg_match( '/^AW-\d+$/', $id ) ? $id : '';
+	}
+
+	/**
+	 * Google Ads conversion label (send_to suffix).
+	 *
+	 * @param string $value Raw value.
+	 * @return string
+	 */
+	public static function sanitize_conversion_label( $value ) {
+		$label = trim( (string) $value );
+		return preg_match( '/^[A-Za-z0-9_\-]{4,64}$/', $label ) ? $label : '';
+	}
+
+	/**
+	 * Content of the google-site-verification meta tag (not the full tag).
+	 *
+	 * @param string $value Raw value.
+	 * @return string
+	 */
+	public static function sanitize_site_verification( $value ) {
+		$value = trim( (string) $value );
+		if ( preg_match( '/content=["\']([^"\']+)["\']/', $value, $m ) ) {
+			$value = $m[1];
+		}
+		$value = wp_strip_all_tags( $value );
+		$value = preg_replace( '/[^A-Za-z0-9_\-]/', '', $value );
+		return is_string( $value ) ? $value : '';
+	}
+
 }

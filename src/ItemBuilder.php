@@ -336,7 +336,7 @@ final class ItemBuilder {
 	 */
 	private function brand( $holder, $current, array &$warnings ) {
 		$spec  = $this->mapping['brand'];
-		$terms = get_the_terms( $holder->get_id(), $spec['key'] );
+		$terms = Util::object_terms( $holder->get_id(), $spec['key'] );
 		if ( ! is_array( $terms ) || count( $terms ) < 2 ) {
 			return null;
 		}

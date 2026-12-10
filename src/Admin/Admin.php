@@ -812,6 +812,31 @@ final class Admin {
 		}
 		echo '</select><p class="description">' . esc_html__( 'Written to WooCommerce > Status > Logs (source: oli-product-feed).', 'oli-product-feed' ) . '</p></td></tr>';
 		echo '</tbody></table>';
+		echo '<h2>' . esc_html__( 'Google Ads', 'oli-product-feed' ) . '</h2>';
+		if ( \Oliprfe\GoogleAds::gla_is_active() ) {
+			echo '<p class="description">' . esc_html__( 'Google for WooCommerce is active on this site. The tags below stay off so conversions are not sent twice. Deactivate that plugin (on a staging site first) after saving these settings.', 'oli-product-feed' ) . '</p>';
+		}
+		echo '<table class="form-table" role="presentation"><tbody>';
+		echo '<tr><th scope="row">' . esc_html__( 'Conversion tags', 'oli-product-feed' ) . '</th><td>';
+		echo '<input type="hidden" name="s[ads_enabled]" value="0"><label><input type="checkbox" name="s[ads_enabled]" value="1"' . checked( (bool) $s['ads_enabled'], true, false ) . '> ' . esc_html__( 'Send Google Ads conversion and remarketing events', 'oli-product-feed' ) . '</label>';
+		echo '<p class="description">' . esc_html__( 'Optional. Replaces the conversion tag of Google for WooCommerce (the Ads account, the conversion ID and the purchase label stay the same). Leave this unchecked on sites that only need the product feeds.', 'oli-product-feed' ) . '</p></td></tr>';
+		echo '<tr><th scope="row"><label for="oliprfe-ads_conversion_id">' . esc_html__( 'Conversion ID', 'oli-product-feed' ) . '</label></th><td><input type="text" class="regular-text code" id="oliprfe-ads_conversion_id" name="s[ads_conversion_id]" value="' . esc_attr( (string) $s['ads_conversion_id'] ) . '" placeholder="AW-123456789" autocomplete="off">';
+		echo '<p class="description">' . esc_html__( 'The Google Ads conversion ID, for example AW-123456789. Digits alone are prefixed with AW-.', 'oli-product-feed' ) . '</p></td></tr>';
+		echo '<tr><th scope="row"><label for="oliprfe-ads_conversion_label">' . esc_html__( 'Purchase conversion label', 'oli-product-feed' ) . '</label></th><td><input type="text" class="regular-text code" id="oliprfe-ads_conversion_label" name="s[ads_conversion_label]" value="' . esc_attr( (string) $s['ads_conversion_label'] ) . '" autocomplete="off">';
+		echo '<p class="description">' . esc_html__( 'The label of the purchase conversion action (the part after the slash in AW-…/label). Required to record purchases.', 'oli-product-feed' ) . '</p></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Remarketing', 'oli-product-feed' ) . '</th><td><input type="hidden" name="s[ads_remarketing]" value="0"><label><input type="checkbox" name="s[ads_remarketing]" value="1"' . checked( (bool) $s['ads_remarketing'], true, false ) . '> ' . esc_html__( 'Send page_view, view_item and add_to_cart to the conversion ID (dynamic remarketing)', 'oli-product-feed' ) . '</label></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Enhanced conversions', 'oli-product-feed' ) . '</th><td><input type="hidden" name="s[ads_enhanced_conversions]" value="0"><label><input type="checkbox" name="s[ads_enhanced_conversions]" value="1"' . checked( (bool) $s['ads_enhanced_conversions'], true, false ) . '> ' . esc_html__( 'Send hashed customer data (email, name, address, phone) with the tags', 'oli-product-feed' ) . '</label>';
+		echo '<p class="description">' . esc_html__( 'Values are normalized and hashed with SHA-256 before they are printed. Nothing is stored by this plugin.', 'oli-product-feed' ) . '</p></td></tr>';
+		echo '<tr><th scope="row"><label for="oliprfe-ads_site_verification">' . esc_html__( 'Site verification', 'oli-product-feed' ) . '</label></th><td><input type="text" class="regular-text code" id="oliprfe-ads_site_verification" name="s[ads_site_verification]" value="' . esc_attr( (string) $s['ads_site_verification'] ) . '" autocomplete="off">';
+		echo '<p class="description">' . esc_html__( 'Content of the google-site-verification meta tag, if Google asks you to keep it after leaving Google for WooCommerce. Leave empty to print nothing.', 'oli-product-feed' ) . '</p></td></tr>';
+		echo '</tbody></table>';
+		echo '<details class="oliprfe-advanced"><summary>' . esc_html__( 'Advanced options', 'oli-product-feed' ) . '</summary><table class="form-table" role="presentation"><tbody>';
+		echo '<tr><th scope="row"><label for="oliprfe-ads_item_id_prefix">' . esc_html__( 'Item ID format', 'oli-product-feed' ) . '</label></th><td><select id="oliprfe-ads_item_id_prefix" name="s[ads_item_id_prefix]">';
+		$prefix = (string) $s['ads_item_id_prefix'];
+		echo '<option value=""' . selected( $prefix, '', false ) . '>' . esc_html__( 'Product ID (same as the Oli Product Feed g:id)', 'oli-product-feed' ) . '</option>';
+		echo '<option value="gla_"' . selected( $prefix, 'gla_', false ) . '>' . esc_html__( 'gla_{id} (same as Google for WooCommerce)', 'oli-product-feed' ) . '</option>';
+		echo '</select><p class="description">' . esc_html__( 'Use the product ID so remarketing matches the Merchant Center feed. Use gla_{id} only if you still need to match items that were uploaded by Google for WooCommerce.', 'oli-product-feed' ) . '</p></td></tr>';
+		echo '</tbody></table></details>';
 		echo '<h2>' . esc_html__( 'Uninstall', 'oli-product-feed' ) . '</h2><table class="form-table" role="presentation"><tbody><tr><th scope="row">' . esc_html__( 'Plugin data', 'oli-product-feed' ) . '</th><td>';
 		echo '<input type="hidden" name="s[delete_on_uninstall]" value="0"><label><input type="checkbox" name="s[delete_on_uninstall]" value="1"' . checked( (bool) $s['delete_on_uninstall'], true, false ) . '> ' . esc_html__( 'Delete all data when the plugin is deleted (feeds, settings and generated files)', 'oli-product-feed' ) . '</label>';
 		echo '<p class="description">' . esc_html__( 'Checked: the feeds, the settings, the generated files of every output folder the plugin used and its WooCommerce logs are deleted; files the plugin did not write are never touched. Unchecked: everything is kept. Deactivating the plugin never deletes anything.', 'oli-product-feed' ) . '</p>';

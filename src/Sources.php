@@ -175,7 +175,7 @@ final class Sources {
 	 */
 	private static function count_values( array $spec, $product, $parent ) {
 		if ( 'taxonomy' === $spec['type'] ) {
-			$terms = taxonomy_exists( $spec['key'] ) ? get_the_terms( ( $parent ? $parent : $product )->get_id(), $spec['key'] ) : array();
+			$terms = taxonomy_exists( $spec['key'] ) ? Util::object_terms( ( $parent ? $parent : $product )->get_id(), $spec['key'] ) : array();
 			return is_array( $terms ) ? count( $terms ) : 0;
 		}
 		if ( 'attribute' === $spec['type'] ) {
@@ -255,7 +255,7 @@ final class Sources {
 		if ( ! taxonomy_exists( $taxonomy ) ) {
 			return '';
 		}
-		$terms = get_the_terms( $product->get_id(), $taxonomy );
+		$terms = Util::object_terms( $product->get_id(), $taxonomy );
 		if ( ! is_array( $terms ) || empty( $terms ) ) {
 			return '';
 		}
