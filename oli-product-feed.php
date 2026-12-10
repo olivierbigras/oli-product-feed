@@ -3,7 +3,7 @@
  * Plugin Name: Oli Product Feed
  * Plugin URI: https://github.com/olivierbigras/oli-product-feed
  * Description: Product feeds for WooCommerce: Google Merchant Center, Pinterest, Meta (Facebook, Instagram), TikTok, Microsoft (Bing) and generic CSV/XML. One feed per language and currency, TranslatePress support, background generation and WP-CLI. Optional Google Ads conversion and remarketing tags.
- * Version: 0.6.2
+ * Version: 0.6.3
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OLIPRFE_VERSION', '0.6.2' );
+define( 'OLIPRFE_VERSION', '0.6.3' );
 define( 'OLIPRFE_UI_VERSION', '0.6.0' );
 define( 'OLIPRFE_FILE', __FILE__ );
 define( 'OLIPRFE_DIR', plugin_dir_path( __FILE__ ) );
