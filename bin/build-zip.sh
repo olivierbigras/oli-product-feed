@@ -11,7 +11,6 @@
 #     oli-product-feed.php
 #     uninstall.php
 #     readme.txt
-#     CHANGELOG.md
 #     LICENSE
 #     assets/…
 #     languages/…   (*.pot, *.po, compiled *.mo)
@@ -89,7 +88,6 @@ copy_paths=(
 	"${SLUG}.php"
 	uninstall.php
 	readme.txt
-	CHANGELOG.md
 	LICENSE
 	assets
 	languages
@@ -116,6 +114,9 @@ done < <(find "$DEST" \( \
 	-o -name 'package.json' -o -name 'package-lock.json' \
 	-o -name '.DS_Store' \
 	\) -print0)
+
+# Exclure tous les fichiers Markdown de la copie distribuée.
+find "$DEST" -type f \( -iname '*.md' -o -iname '*.markdown' \) -delete
 
 if git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
 	# Timestamp from packaged paths only, so build-script-only commits

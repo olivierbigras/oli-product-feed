@@ -13,3 +13,6 @@ package*.json
 .distignore
 .gitattributes
 *.md
+
+# Aucun fichier Markdown dans le paquet de distribution.
+*.markdown

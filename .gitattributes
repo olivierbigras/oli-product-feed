@@ -13,3 +13,6 @@ package*.json export-ignore
 .distignore export-ignore
 .gitattributes export-ignore
 *.md export-ignore
+
+# Aucun fichier Markdown dans le paquet de distribution.
+*.markdown export-ignore
